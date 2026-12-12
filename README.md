@@ -18,13 +18,16 @@ Seleção das categorias que serão importadas.
 Verificação periódica de alterações, configurada para ocorrer a cada dois minutos.
 Registro local do progresso para reduzir reimportações desnecessárias.
 Sistemas e caminhos contemplados
+
 O código da versão 2.3.0 procura perfis do Chrome nos seguintes locais:
 Windows: `%LOCALAPPDATA%/Google/Chrome/User Data`
 macOS: `~/Library/Application Support/Google/Chrome`
 Linux: `~/.config/google-chrome`
 Linux (Flatpak): `~/.var/app/com.google.Chrome/config/google-chrome`
+
 A detecção depende da existência dos caminhos e arquivos esperados. Outras distribuições, instalações personalizadas e navegadores baseados em Chromium podem não ser reconhecidos.
-Instalação e compatibilidade
+
+**Instalação e compatibilidade**
 A versão 2.3.0 utiliza uma API experimental própria (`chromeData`) declarada em `experiment_apis`. Por isso:
 não é uma extensão WebExtension convencional;
 pode exigir um ambiente de desenvolvimento ou uma distribuição especial do Firefox;
