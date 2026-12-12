@@ -1,6 +1,7 @@
 <img width="2048" height="2048" alt="foxmigration" src="https://github.com/user-attachments/assets/42e2596a-37ea-448d-a900-9a3e97de72c4" />
 
-FoxMigration
+**FoxMigration**
+
 FoxMigration é uma extensão experimental para Mozilla Firefox que ajuda a importar dados locais do Google Chrome para o Firefox.
 A versão 2.3.0 foi desenvolvida para detectar perfis locais do Chrome, importar categorias selecionadas e verificar periodicamente se existem novos dados.
 
