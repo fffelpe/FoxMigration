@@ -1,23 +1,39 @@
 <!doctype html>
 <html lang="pt-BR">
 <meta charset="utf-8">
-<style>
-  :root { color-scheme: light dark; }
-  body { width: 270px; margin: 0; padding: 16px; background: Canvas; color: CanvasText; font: 13px/1.4 system-ui, sans-serif; }
-  h1 { margin: 0; font-size: 15px; }
-  p { margin: 2px 0 8px; }
-  label { display: flex; gap: 10px; align-items: center; padding: 8px 0; cursor: pointer; }
-  input { width: 16px; height: 16px; margin: 0; accent-color: #0060df; }
-  button { width: 100%; margin-top: 10px; padding: 8px; border: 0; border-radius: 4px; background: #0060df; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
-  button:focus-visible, input:focus-visible { outline: 2px solid #0a84ff; outline-offset: 2px; }
-  output { display: block; margin-top: 10px; overflow-wrap: anywhere; }
-</style>
-<h1>FoxMigration</h1>
-<p>Sua navegação acompanha você.</p>
-<label><input type="checkbox" id="history">Histórico de navegação</label>
-<label><input type="checkbox" id="searches">Histórico de pesquisas</label>
-<label><input type="checkbox" id="bookmarks">Favoritos</label>
-<button type="button">Salvar e importar</button>
-<output aria-live="polite"></output>
-<script src="popup.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FoxMigration • Importar do Chrome</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="icon-32.png">
+<main>
+<header><img src="icon-96.png" width="54" height="54" alt=""><strong>FoxMigration</strong><small id="version"></small></header>
+<h1>Do Chrome para o Firefox</h1>
+<p>Escolha as categorias e os arquivos do mesmo perfil. Nada será importado até você clicar em <b>Importar agora</b>.</p>
+<details><summary>Onde encontro os arquivos?</summary>
+<p>Abra <code>chrome://version</code> no Chrome e copie o caminho do perfil. Feche o Chrome por completo antes de selecionar os arquivos dessa pasta. Eles não têm extensão.</p>
+<p>No Windows, o caminho costuma ser <code>%LOCALAPPDATA%\Google\Chrome\User Data\Default</code>. No seletor de arquivos, cole o caminho na barra de endereço. Se usar outro perfil, procure a pasta correspondente, como <code>Profile 1</code>.</p>
+</details>
+<form autocomplete="off">
+<fieldset id="choices">
+<legend>Dados a importar</legend>
+<label><input id="marks" type="checkbox"> Favoritos e pastas</label>
+<div id="bm" hidden><label for="book">Selecione Bookmarks e, se houver, AccountBookmarks</label>
+<input type="file" multiple id="book"></div>
+<label><input id="visits" type="checkbox"> Histórico de navegação</label>
+<label><input id="terms" type="checkbox"> Histórico de pesquisas (salvar nesta extensão)</label>
+<p>Ao importar visitas, endereços e títulos podem revelar pesquisas. Sem a opção de pesquisas, pulamos as páginas identificadas como buscas pelo Chrome. Outras pesquisas podem não ser reconhecidas.</p>
+<p id="notice" hidden>Os termos ficam salvos sem criptografia própria neste perfil, fora das sugestões do Firefox. Você pode apagá-los abaixo.</p>
+<div id="hist" hidden><label for="database">Selecione History</label><input type="file" id="database"></div>
+</fieldset>
+<button id="start" disabled>Importar agora</button>
+<output role="status" aria-live="polite"></output>
+</form>
+<p>O processamento é local. O Firefox pode sincronizar favoritos e visitas conforme as configurações da sua conta. Faça um backup antes de importar e mantenha esta aba aberta até o fim.</p>
+<details id="saved"><summary>Pesquisas salvas na extensão</summary>
+<input type="search" autocomplete="off" spellcheck="false" id="filter" placeholder="Filtrar pesquisas" aria-label="Filtrar pesquisas">
+<p id="count"></p><ul></ul>
+<button id="clear">Apagar pesquisas da extensão</button><p role="status" id="erase"></p>
+</details>
+</main>
+<script src="api.js"></script><script src="import.js"></script><script src="popup.js"></script>
 </html>

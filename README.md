@@ -7,16 +7,16 @@
 **Do Chrome para o Firefox, com seus favoritos e sua história.**
 
 [![Firefox](https://img.shields.io/badge/Firefox-140%2B-FF7139?logo=firefoxbrowser&logoColor=white)](#como-importar)
-[![Versão](https://img.shields.io/badge/2.4.0-em_validação-6D49DF)](#versões)
+[![Versão](https://img.shields.io/badge/2.4.2-em_validação-6D49DF)](#versões)
 [![Licença](https://img.shields.io/badge/licença-MPL_2.0-176B58)](./LICENSE)
 
 [Como importar](#como-importar) · [Privacidade](#privacidade) · [Versões](#versões) · [Relatar um problema](https://github.com/fffelpe/FoxMigration/issues/new)
 
 </div>
 
-O **FoxMigration** é uma extensão de código aberto para quem quer mudar do Google Chrome para o Mozilla Firefox. Você escolhe o que levar e quando começar. A versão 2.4.0 processa os arquivos no computador, sem criar conta ou enviar seu histórico a um servidor da extensão.
+O **FoxMigration** é uma extensão de código aberto para quem quer mudar do Google Chrome para o Mozilla Firefox. Você escolhe o que levar e quando começar. A versão 2.4.2 processa os arquivos no computador, sem criar conta ou enviar seu histórico a um servidor da extensão.
 
-> **Status da versão 2.4.0** — Pacote preparado para envio ao Firefox Add-ons. A validação no Firefox e a aprovação da Mozilla ainda estão pendentes. O guia abaixo descreve essa versão.
+> **Status da versão 2.4.2** — Pacote preparado para envio ao Firefox Add-ons. A validação no Firefox e a aprovação da Mozilla ainda estão pendentes. O guia abaixo descreve essa versão.
 
 ## O que você pode levar
 
@@ -45,25 +45,33 @@ Senhas, cookies, dados de pagamento e sessões abertas ficam fora da importaçã
 | macOS | `~/Library/Application Support/Google/Chrome/Default` |
 | Linux | `~/.config/google-chrome/Default` |
 
-O caminho de outro perfil pode terminar em `Profile 1`, por exemplo. Use o caminho exibido pelo próprio Chrome. A versão 2.4.0 aceita até 32 MiB de favoritos e 256 MiB de histórico por importação. Algumas variantes do banco de dados podem ser incompatíveis.
+O caminho de outro perfil pode terminar em `Profile 1`, por exemplo. Use o caminho exibido pelo próprio Chrome. A versão 2.4.2 aceita até 250 mil itens por arquivo de favoritos, 32 MiB de favoritos e 256 MiB de histórico por importação. Algumas variantes do banco de dados podem ser incompatíveis.
 
 </details>
 
 ## Privacidade
 
-- A importação é manual. Abrir o Firefox não inicia a leitura de arquivos na versão 2.4.0.
-- As permissões de favoritos e histórico permitem consultar os itens existentes e inserir os novos. A extensão usa armazenamento local para os termos de pesquisa.
+- A importação é manual. Abrir o Firefox não inicia a leitura de arquivos na versão 2.4.2.
+- As permissões de favoritos e histórico permitem consultar os itens existentes e inserir os novos. O Firefox só solicita permissões de favoritos e histórico para as categorias escolhidas. Se você selecionar apenas pesquisas, os termos são salvos localmente pela extensão.
 - Para limpar os termos, abra **Pesquisas salvas na extensão** e clique em **Apagar pesquisas da extensão**. Os favoritos e as visitas são gerenciados pelo Firefox e podem ser sincronizados conforme as configurações da sua conta.
 
 ## Versões
 
 | Versão | Situação |
 | --- | --- |
-| **2.4.0** | Candidata para o Firefox Add-ons. Usa Manifest V3 e seleção manual de arquivos. |
-| **2.3.1** | Código experimental na raiz deste repositório. Depende de APIs privilegiadas. |
-| [2.3.0](https://github.com/fffelpe/FoxMigration/releases/tag/v2.3.0) | Publicação experimental anterior, com verificação periódica. A política [PRIVACY.md](./PRIVACY.md) descreve essa versão. |
+| **2.4.2** | Candidata para o Firefox Add-ons. Usa Manifest V3 e seleção manual de arquivos. |
+| **2.3.1** | Versão anterior com APIs privilegiadas e verificação periódica. |
+| [2.3.0](https://github.com/fffelpe/FoxMigration/releases/tag/v2.3.0) | Publicação experimental anterior, com verificação periódica. |
 
 A importação ao iniciar o Firefox está planejada para uma versão futura. A opção ficará **desativada por padrão** e dependerá de ativação pelo usuário.
+
+## Verificação local
+
+A raiz contém o código da versão 2.4.2. Execute `node --test bookmarks.test.cjs` com Node.js 26. Os testes usam SQLite com dados fictícios e simulam as APIs do Firefox. A extensão não usa Node.js em execução.
+
+Para montar o ZIP, inclua na raiz apenas `manifest.json`, `background.js`, `api.js`, `import.js`, `popup.html`, `popup.js`, `style.css`, os ícones PNG e `PRIVACY.md`. O arquivo legado `schema.json` não é carregado.
+
+Consulte a [política de privacidade](./PRIVACY.md). Mesmo com pesquisas desmarcadas, URLs e títulos podem revelar termos. A extensão ignora nesse caso as visitas associadas à tabela de pesquisas do Chrome, quando disponível.
 
 ## Como contribuir
 
@@ -73,4 +81,4 @@ Projeto independente distribuído sob a [Mozilla Public License 2.0](./LICENSE).
 
 ---
 
-**English** · FoxMigration is an open-source Firefox extension for migrating Chrome bookmarks and browsing history. Version 2.4.0 also provides a local, searchable list of Chrome search terms. Firefox Add-ons approval is pending.
+**English** · FoxMigration is an open-source Firefox extension for migrating Chrome bookmarks and browsing history. Version 2.4.2 also provides a local, searchable list of Chrome search terms. Firefox Add-ons approval is pending.

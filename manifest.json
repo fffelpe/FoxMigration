@@ -1,51 +1,46 @@
 {
-  "manifest_version": 2,
+  "manifest_version": 3,
   "name": "FoxMigration",
-  "version": "2.3.1",
-  "permissions": [
-    "history",
-    "bookmarks",
-    "storage",
-    "unlimitedStorage"
-  ],
-  "background": {
-    "scripts": [
-      "background.js"
-    ]
+  "version": "2.4.2",
+  "description": "Importe favoritos e visitas do Chrome para o Firefox e consulte seus termos de pesquisa na extensão. Tudo no seu dispositivo.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "foxmigration-importador@extensao.local",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
   },
-  "browser_action": {
-    "default_title": "FoxMigration",
-    "default_popup": "popup.html",
+  "permissions": [
+    "storage"
+  ],
+  "icons": {
+    "16": "icon-16.png",
+    "32": "icon-32.png",
+    "48": "icon-48.png",
+    "96": "icon-96.png",
+    "128": "icon-128.png"
+  },
+  "action": {
+    "default_title": "Abrir FoxMigration",
     "default_icon": {
       "16": "icon-16.png",
       "32": "icon-32.png"
     }
   },
-  "browser_specific_settings": {
-    "gecko": {
-      "id": "importar-chrome-pessoal@extensao.local"
-    }
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
   },
-  "experiment_apis": {
-    "chromeData": {
-      "schema": "schema.json",
-      "parent": {
-        "scopes": [
-          "addon_parent"
-        ],
-        "paths": [
-          [
-            "chromeData"
-          ]
-        ],
-        "script": "api.js"
-      }
-    }
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'"
   },
-  "description": "Migre seus dados do Chrome para o Firefox: histórico de navegação, pesquisas e favoritos.",
-  "icons": {
-    "48": "icon-48.png",
-    "96": "icon-96.png",
-    "128": "icon-128.png"
-  }
+  "optional_permissions": [
+    "bookmarks",
+    "history"
+  ]
 }

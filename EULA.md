@@ -1,7 +1,7 @@
 # FoxMigration — Contrato de Licença de Usuário Final (EULA)
 
-**Versão do software:** 2.3.0  
-**Última atualização:** 12 de dezembro de 2026
+**Versão do software:** 2.4.2  
+**Última atualização:** 23 de dezembro de 2026
 
 Este documento apresenta condições complementares para o uso do FoxMigration. O código-fonte é distribuído sob a Mozilla Public License 2.0 (MPL-2.0), disponível no arquivo `LICENSE`.
 
@@ -31,13 +31,13 @@ O usuário deve conferir os dados importados antes de excluir ou alterar os dado
 
 ## 5. Privacidade
 
-A versão 2.3.0 foi implementada para processar localmente os dados necessários à migração. As categorias acessadas e as práticas identificadas estão descritas em `PRIVACY.md`.
+A versão 2.4.2 foi implementada para processar localmente os dados necessários à migração. As categorias acessadas e as práticas identificadas estão descritas em `PRIVACY.md`.
 
 O usuário deve consultar a Política de Privacidade antes de utilizar a extensão.
 
 ## 6. Compatibilidade e caráter experimental
 
-A versão 2.3.0 utiliza uma API experimental do Firefox (`experiment_apis`). Por esse motivo, sua instalação e funcionamento podem depender de versões, canais ou configurações específicas do Firefox.
+A versão 2.4.2 utiliza Manifest V3 e seleção manual de arquivos no Firefox para computador. A versão mínima declarada é 140.
 
 Não é garantida compatibilidade com todas as instalações, sistemas operacionais, perfis ou versões dos navegadores.
 
