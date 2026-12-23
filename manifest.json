@@ -1,0 +1,51 @@
+{
+  "manifest_version": 2,
+  "name": "FoxMigration",
+  "version": "2.3.1",
+  "permissions": [
+    "history",
+    "bookmarks",
+    "storage",
+    "unlimitedStorage"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "browser_action": {
+    "default_title": "FoxMigration",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon-16.png",
+      "32": "icon-32.png"
+    }
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "importar-chrome-pessoal@extensao.local"
+    }
+  },
+  "experiment_apis": {
+    "chromeData": {
+      "schema": "schema.json",
+      "parent": {
+        "scopes": [
+          "addon_parent"
+        ],
+        "paths": [
+          [
+            "chromeData"
+          ]
+        ],
+        "script": "api.js"
+      }
+    }
+  },
+  "description": "Migre seus dados do Chrome para o Firefox: histórico de navegação, pesquisas e favoritos.",
+  "icons": {
+    "48": "icon-48.png",
+    "96": "icon-96.png",
+    "128": "icon-128.png"
+  }
+}
