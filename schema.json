@@ -1,0 +1,32 @@
+[
+  {
+    "namespace": "chromeData",
+    "functions": [
+      {
+        "name": "stamp",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "read",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "since",
+            "type": "any"
+          },
+          {
+            "name": "sinceSearch",
+            "type": "any"
+          },
+          {
+            "name": "options",
+            "type": "any"
+          }
+        ]
+      }
+    ]
+  }
+]
