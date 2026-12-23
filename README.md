@@ -61,8 +61,8 @@ O caminho de outro perfil pode terminar em `Profile 1`, por exemplo. Use o camin
 
 | Versão | Situação |
 | --- | --- |
-| **2.4.2** | Permissões opcionais, exclusão de pesquisas aprimorada e 13 testes automatizados. |
-| **2.4.1** | Correção do ID exigido pelo Firefox Add-ons. |
+| [2.4.2](https://github.com/fffelpe/FoxMigration/releases/tag/v2.4.2) | Permissões opcionais, exclusão de pesquisas aprimorada e 13 testes automatizados. |
+| **2.4.1** | ID corrigido. Validação da extensão confirmada pelo desenvolvedor. |
 | **2.4.0** | Manifest V3, seleção manual de arquivos e lista local de pesquisas. |
 | **2.3.1** | Versão anterior com APIs privilegiadas e verificação periódica. |
 | [2.3.0](https://github.com/fffelpe/FoxMigration/releases/tag/v2.3.0) | Publicação experimental anterior, com verificação periódica. |

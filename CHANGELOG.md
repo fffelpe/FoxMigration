@@ -6,6 +6,8 @@ Este histórico distingue os pacotes de desenvolvimento das publicações no Git
 
 ## 2.4.2 — 23 de dezembro de 2026
 
+[Pré-lançamento e pacote ZIP](https://github.com/fffelpe/FoxMigration/releases/tag/v2.4.2)
+
 **Pré-lançamento para Firefox de computador a partir da versão 140.** O ZIP é um pacote de desenvolvimento sem assinatura. A validação no Firefox real e a aprovação da Mozilla continuam pendentes.
 
 ### O que mudou
@@ -29,7 +31,7 @@ Este histórico distingue os pacotes de desenvolvimento das publicações no Git
 
 ## 2.4.1 — 23 de dezembro de 2026
 
-**Correção para envio à Mozilla.** O identificador do manifesto passou a coincidir com o cadastro do Firefox Add-ons, `foxmigration-importador@extensao.local`. A divergência bloqueava a validação da 2.4.0. Não houve mudança nas categorias de importação. O cabeçalho ainda indicava 2.4.0, corrigido na 2.4.2.
+**Validação confirmada pelo desenvolvedor.** Essa confirmação diz respeito à versão anterior à 2.4.2 e não estabelece a disponibilidade pública na loja. O identificador do manifesto passou a coincidir com o cadastro do Firefox Add-ons, `foxmigration-importador@extensao.local`. A divergência bloqueava a validação da 2.4.0. Não houve mudança nas categorias de importação. O cabeçalho ainda indicava 2.4.0, corrigido na 2.4.2.
 
 ## 2.4.0 — 23 de dezembro de 2026
 
