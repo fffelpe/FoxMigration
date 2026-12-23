@@ -3,12 +3,6 @@
     "namespace": "chromeData",
     "functions": [
       {
-        "name": "stamp",
-        "type": "function",
-        "async": true,
-        "parameters": []
-      },
-      {
         "name": "read",
         "type": "function",
         "async": true,

@@ -1,17 +1,17 @@
 # Política de Privacidade — FoxMigration
 
-**Versão abrangida:** 2.3.0  
-**Última atualização:** 12 de dezembro de 2026
+**Versão abrangida:** 2.3.1  
+**Última atualização:** 23 de dezembro de 2026
 
 ## 1. Sobre esta política
 
 O FoxMigration é uma extensão experimental para Mozilla Firefox cuja finalidade é importar dados locais de perfis do Google Chrome para o Firefox.
 
-Esta política descreve o comportamento identificado no código-fonte da versão 2.3.0 disponibilizada neste projeto. Se o código mudar, esta política deverá ser revisada.
+Esta política descreve o comportamento identificado no código-fonte da versão 2.3.1 disponibilizada neste projeto. Se o código mudar, esta política deverá ser revisada.
 
 ## 2. Informações acessadas
 
-Para executar a migração, a versão 2.3.0 pode acessar, nos perfis locais do Chrome:
+Para executar a migração, a versão 2.3.1 pode acessar, nos perfis locais do Chrome:
 
 - histórico de navegação;
 - termos de pesquisa armazenados no banco de dados de histórico do Chrome;
@@ -32,7 +32,7 @@ O progresso da importação, as opções selecionadas e o status são armazenado
 
 ## 4. Transmissão e compartilhamento
 
-Na inspeção do código da versão 2.3.0 fornecida para este projeto, não foram identificadas chamadas explícitas a serviços remotos por `fetch`, `XMLHttpRequest` ou WebSocket, nem funcionalidades de publicidade ou análise de comportamento.
+Na inspeção do código da versão 2.3.1 fornecida para este projeto, não foram identificadas chamadas explícitas a serviços remotos por `fetch`, `XMLHttpRequest` ou WebSocket, nem funcionalidades de publicidade ou análise de comportamento.
 
 O processamento implementado ocorre localmente no dispositivo. Esta declaração descreve o código examinado e não constitui garantia sobre versões modificadas por terceiros, o ambiente do usuário ou futuras versões.
 
@@ -42,9 +42,9 @@ O projeto não tem a finalidade de vender ou compartilhar os dados importados.
 
 Durante a leitura do banco de dados de histórico do Chrome, a extensão cria uma cópia temporária local dos arquivos necessários para a consulta. O código prevê a remoção desse diretório temporário ao terminar o processamento, inclusive em caso de erro.
 
-## 6. Verificação periódica
+## 6. Importação manual
 
-A versão 2.3.0 verifica periodicamente se os arquivos locais do Chrome foram alterados. O intervalo configurado no código é de dois minutos. Essa verificação é local e serve para identificar novos dados que possam ser importados.
+A extensão só acessa os perfis do Chrome quando o usuário seleciona uma ou mais categorias e clica em **Importar agora**. Abrir o Firefox ou a extensão não inicia a leitura. Não há verificações periódicas. A seleção salva não autoriza importações automáticas.
 
 ## 7. Controle do usuário
 

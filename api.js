@@ -83,16 +83,6 @@ this.chromeData = class extends ExtensionAPI {
 
     return {
       chromeData: {
-        async stamp() {
-          const times = [];
-          for (const p of await profiles()) {
-            for (const name of ["History", "Bookmarks", "AccountBookmarks"]) {
-              const info = await IOUtils.stat(PathUtils.join(p, name)).catch(() => null);
-              if (info) times.push(info.lastModified);
-            }
-          }
-          return times.join();
-        },
         async read(since, sinceSearch, options) {
           const result = { profiles: [], errors: [] };
           for (const key of await profiles()) {

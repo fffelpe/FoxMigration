@@ -1,15 +1,18 @@
-let busy = false, again = false, lastStamp = "";
+let busy = false;
 
-function status(text, badge = "") {
+async function status(text, badge = "") {
   browser.browserAction.setBadgeText({ text: badge });
-  browser.storage.local.set({ status: text });
+  await browser.storage.local.set({ status: text });
+  return text;
 }
 
-async function importHistory(key, visits, since) {
+async function importHistory(key, visits, since, errors) {
   for (let i = 0; i < visits.length; i += 100) {
     const part = visits.slice(i, i + 100);
     await Promise.all(part.map(([, url, title, visitTime]) =>
-      browser.history.addUrl({ url, title: title || "", visitTime }).catch(e => console.warn(url, e))));
+      browser.history.addUrl({ url, title: title || "", visitTime }).catch(() => {
+        if (!errors.includes("Algumas visitas não foram importadas.")) errors.push("Algumas visitas não foram importadas.");
+      })));
     since[key] = part[part.length - 1][0];
     await browser.storage.local.set({ since });
   }
@@ -64,37 +67,40 @@ async function importBookmarks(profile, items, done, errors, index) {
   await browser.storage.local.set({ done });
 }
 
-async function sync(force) {
-  if (busy) { again = again || force; return; }
+async function importSelected(selection) {
+  if (busy) return "Já existe uma importação em andamento.";
+  const options = {
+    bookmarks: selection?.bookmarks === true,
+    searches: selection?.searches === true,
+    history: selection?.history === true,
+  };
+  if (!Object.values(options).some(Boolean)) return "Selecione pelo menos uma categoria.";
   busy = true;
   try {
-    const stored = await browser.storage.local.get(["options", "since", "sinceSearch", "done"]);
-    const { options, since = {}, done = {}, sinceSearch = { ...since } } = stored;
-    await browser.storage.local.set({ sinceSearch });
-    if (!options) return status("Escolha o que importar.", "?");
-    if (!Object.values(options).some(Boolean)) return status("Nada marcado para importar.");
-    const stamp = await browser.chromeData.stamp();
-    if (!force && stamp === lastStamp) return;
-    status("Sincronizando…", "...");
+    await browser.storage.local.set({ options });
+    await status("Importando…", "...");
+    const keys = [];
+    if (options.history) keys.push("since");
+    if (options.searches) keys.push("sinceSearch");
+    if (options.bookmarks) keys.push("done");
+    const { since = {}, sinceSearch = {}, done = {} } = await browser.storage.local.get(keys);
     const { profiles, errors } = await browser.chromeData.read(since, sinceSearch, options);
     const index = bookmarkIndex();
     for (const p of profiles) {
-      await importHistory(p.key, p.visits, since);
-      if (p.searchTop !== null) sinceSearch[p.key] = p.searchTop;
+      if (options.history) await importHistory(p.key, p.visits, since, errors);
+      if (options.searches && p.searchTop != null) sinceSearch[p.key] = p.searchTop;
       if (options.bookmarks) await importBookmarks(p.key, p.bookmarks, done, errors, index);
     }
-    await browser.storage.local.set({ sinceSearch });
+    if (options.searches) await browser.storage.local.set({ sinceSearch });
     if (!profiles.length) errors.push("Perfil do Chrome não encontrado.");
-    lastStamp = errors.length ? null : stamp;
-    status(errors[0] || "Atualizado às " + new Date().toLocaleTimeString(), errors.length ? "!" : "");
-  } catch (e) {
-    status(e.message, "!");
+    return await status(errors[0] || "Importação concluída às " + new Date().toLocaleTimeString(), errors.length ? "!" : "");
+  } catch {
+    return await status("Falha na importação. Tente novamente.", "!");
   } finally {
     busy = false;
-    if (again) { again = false; sync(true); }
   }
 }
 
-browser.runtime.onMessage.addListener(msg => { if (msg === "sync") sync(true); });
-setInterval(() => sync(false), 2 * 60 * 1000);
-sync(true);
+browser.runtime.onMessage.addListener(message => {
+  if (message?.type === "import-selected") return importSelected(message.options);
+});

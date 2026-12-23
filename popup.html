@@ -9,15 +9,16 @@
   label { display: flex; gap: 10px; align-items: center; padding: 8px 0; cursor: pointer; }
   input { width: 16px; height: 16px; margin: 0; accent-color: #0060df; }
   button { width: 100%; margin-top: 10px; padding: 8px; border: 0; border-radius: 4px; background: #0060df; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: .55; cursor: default; }
   button:focus-visible, input:focus-visible { outline: 2px solid #0a84ff; outline-offset: 2px; }
   output { display: block; margin-top: 10px; overflow-wrap: anywhere; }
 </style>
 <h1>FoxMigration</h1>
-<p>Sua navegação acompanha você.</p>
-<label><input type="checkbox" id="history">Histórico de navegação</label>
-<label><input type="checkbox" id="searches">Histórico de pesquisas</label>
-<label><input type="checkbox" id="bookmarks">Favoritos</label>
-<button type="button">Salvar e importar</button>
+<p>Escolha o que importar do Chrome para o Firefox. A importação só começa ao clicar no botão.</p>
+<label><input type="checkbox" disabled id="history">Histórico de navegação</label>
+<label><input type="checkbox" disabled id="searches">Histórico de pesquisas</label>
+<label><input type="checkbox" disabled id="bookmarks">Favoritos</label>
+<button type="button" disabled>Importar agora</button>
 <output aria-live="polite"></output>
 <script src="popup.js"></script>
 </html>
